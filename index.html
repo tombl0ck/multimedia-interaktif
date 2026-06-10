@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Wujud Zat - Media Ajar Interaktif Kelas 3 SD</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts Outfit for Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================== -->
+  <header>
+    <div class="logo-container">
+      <img src="assets/piko.png" class="logo-icon" alt="Piko Logo">
+      <span class="logo-text">Wujud Zat & Perubahannya</span>
+    </div>
+    <nav>
+      <ul>
+        <li><button class="nav-btn active" data-target="home">🏠 Beranda</button></li>
+        <li><button class="nav-btn" data-target="materi">📖 Materi</button></li>
+        <li><button class="nav-btn" data-target="simulator">🔬 Simulator</button></li>
+        <li><button class="nav-btn" data-target="game">🎮 Game Partikel</button></li>
+        <li><button class="nav-btn" data-target="kuis">⭐ Kuis Asyik</button></li>
+        <li><button class="nav-btn" data-target="petunjuk">📋 Petunjuk Guru</button></li>
+      </ul>
+    </nav>
+    <button id="toggle-sound-btn" class="sound-toggle">🔊 Suara Aktif</button>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main>
+
+    <!-- 1. PAGE: HOME -->
+    <section id="home" class="page active">
+      <div class="home-container">
+        <div class="hero-text">
+          <h2>Selamat Datang di <span>Petualangan Wujud Zat!</span></h2>
+          <p>Halo, temanku! Aku <strong>Piko si Butir Air</strong>. Hari ini, mari kita bersama-sama menjelajahi dunia sains yang ajaib. Kita akan belajar wujud benda di sekitar kita, bermain simulasi partikel mini, mengelompokkan benda-benda, dan menjawab kuis yang menyenangkan!</p>
+          <div class="hero-buttons">
+            <button class="btn-playful nav-trigger-btn" data-target="materi">📖 Mulai Belajar Materi</button>
+            <button class="btn-playful btn-secondary nav-trigger-btn" data-target="simulator">🔬 Mainkan Simulator</button>
+          </div>
+        </div>
+        <div class="hero-mascot-container">
+          <div class="mascot-bubble" id="mascot-bubble-text">
+            Klik tombol hijau di sebelah kiri untuk mulai berpetualang bersamaku!
+          </div>
+          <img src="assets/piko.png" class="mascot-img" alt="Piko Mascot">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PAGE: MATERI -->
+    <section id="materi" class="page">
+      <div class="title-section">
+        <h1>Mengenal Wujud Zat</h1>
+        <p>Segala sesuatu di sekitar kita disebut <strong>benda</strong> atau <strong>zat</strong>. Wujud zat dibagi menjadi 3 wujud utama!</p>
+      </div>
+
+      <div class="materi-grid">
+        <!-- Card 1: Padat -->
+        <div class="card materi-card solid" data-wujud="padat">
+          <div class="materi-icon-wrapper">
+            <img src="assets/solid.png" alt="Zat Padat" class="materi-img-icon">
+          </div>
+          <h3>Zat Padat</h3>
+          <p class="deskripsi">Benda yang bentuk dan ukurannya selalu tetap meskipun diletakkan di wadah yang berbeda-beda.</p>
+          <ul>
+            <li>Bentuk tetap tidak berubah-ubah</li>
+            <li>Volumenya (isinya) tetap</li>
+            <li>Bisa dipegang atau disentuh langsung</li>
+            <li>Contoh: Batu, Pensil, Buku, Meja</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Cair -->
+        <div class="card materi-card liquid" data-wujud="cair">
+          <div class="materi-icon-wrapper">
+            <img src="assets/liquid.png" alt="Zat Cair" class="materi-img-icon">
+          </div>
+          <h3>Zat Cair</h3>
+          <p class="deskripsi">Benda yang bentuknya selalu berubah mengikuti bentuk wadah atau tempat yang ia tempati.</p>
+          <ul>
+            <li>Bentuk berubah sesuai wadah</li>
+            <li>Volumenya selalu tetap</li>
+            <li>Mengalir dari tempat tinggi ke rendah</li>
+            <li>Contoh: Air, Susu, Minyak goreng, Sirup</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Gas -->
+        <div class="card materi-card gas" data-wujud="gas">
+          <div class="materi-icon-wrapper">
+            <img src="assets/gas.png" alt="Zat Gas" class="materi-img-icon">
+          </div>
+          <h3>Zat Gas</h3>
+          <p class="deskripsi">Benda yang tidak dapat dilihat atau disentuh dengan mudah, namun mengisi seluruh ruang yang ditempatinya.</p>
+          <ul>
+            <li>Bentuk berubah mengisi wadahnya</li>
+            <li>Volume berubah menempati ruangan</li>
+            <li>Bisa dirasakan (hembusan angin)</li>
+            <li>Contoh: Udara di balon, Asap, Uap air</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Diagram Perubahan Wujud Zat -->
+      <div class="diagram-container">
+        <div class="title-section" style="margin-top: 30px;">
+          <h2>Keajaiban Perubahan Wujud Benda</h2>
+          <p>Benda dapat berubah dari satu wujud ke wujud lain jika <strong>dipanaskan</strong> atau <strong>didinginkan</strong>. Klik panah proses di bawah untuk melihat penjelasannya!</p>
+        </div>
+
+        <div class="diagram-interactive">
+          <!-- Node: Padat -->
+          <div class="diagram-node solid-node" id="node-padat">
+            <img src="assets/solid.png" alt="Padat" class="diagram-node-img">
+            <h4>PADAT</h4>
+          </div>
+
+          <!-- Arrows (Interactive Buttons) -->
+          <div class="diagram-arrows">
+            <!-- Mencair -->
+            <button class="arrow-btn" id="btn-mencair" data-phase="mencair">
+              <span>Mencair</span> ➔ (🔥 Panas)
+            </button>
+            <!-- Membeku -->
+            <button class="arrow-btn" id="btn-membeku" data-phase="membeku">
+              <span>Membeku</span> ➔ (❄️ Dingin)
+            </button>
+            <!-- Menguap -->
+            <button class="arrow-btn" id="btn-menguap" data-phase="menguap">
+              <span>Menguap</span> ➔ (🔥 Panas)
+            </button>
+            <!-- Mengembun -->
+            <button class="arrow-btn" id="btn-mengembun" data-phase="mengembun">
+              <span>Mengembun</span> ➔ (❄️ Dingin)
+            </button>
+            <!-- Menyublim -->
+            <button class="arrow-btn" id="btn-menyublim" data-phase="menyublim">
+              <span>Menyublim</span> ➔ (🔥 Panas)
+            </button>
+            <!-- Mengkristal -->
+            <button class="arrow-btn" id="btn-mengkristal" data-phase="mengkristal">
+              <span>Mengkristal</span> ➔ (❄️ Dingin)
+            </button>
+          </div>
+
+          <!-- Node: Cair & Gas -->
+          <div class="diagram-node liquid-node" id="node-cair" style="margin-bottom: 10px;">
+            <img src="assets/liquid.png" alt="Cair" class="diagram-node-img">
+            <h4>CAIR</h4>
+          </div>
+          
+          <!-- Hidden empty column placeholder for alignment in standard grid -->
+          <div></div>
+          <div></div>
+          
+          <div class="diagram-node gas-node" id="node-gas">
+            <img src="assets/gas.png" alt="Gas" class="diagram-node-img">
+            <h4>GAS</h4>
+          </div>
+        </div>
+
+        <!-- Detail Box Penjelasan Perubahan Wujud -->
+        <div class="detail-box-phase hidden" id="detail-phase-box">
+          <div class="detail-icon-ph" id="detail-phase-icon">
+            <!-- Populated dynamically with inline SVG icon -->
+          </div>
+          <div class="detail-text-ph">
+            <h4 id="detail-phase-name">Nama Proses</h4>
+            <p id="detail-phase-desc">Penjelasan mengenai proses perubahan wujud zat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PAGE: SIMULATOR -->
+    <section id="simulator" class="page">
+      <div class="title-section">
+        <h1>Micro-Simulator Partikel</h1>
+        <p>Pernahkah kamu penasaran bagaimana bagian terkecil (partikel) dari suatu benda bekerja? Mari kita atur suhunya!</p>
+      </div>
+
+      <div class="simulator-layout">
+        <!-- Simulator Panel (Canvas + controls) -->
+        <div class="canvas-container">
+          <canvas id="particle-canvas" width="500" height="350"></canvas>
+          <div class="sim-controls-under">
+            <div class="thermometer-container">
+              <span>❄️ Dingin</span>
+              <input type="range" id="temp-slider" min="0" max="100" value="10">
+              <span>🔥 Panas</span>
+            </div>
+            <div>
+              <span>Suhu Partikel: </span><strong id="temp-value" style="color: #ef4444;">10°C</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar controls & info -->
+        <div class="sim-sidebar">
+          <div class="sim-state-btns">
+            <button class="sim-state-btn active solid-btn" data-state="padat">
+              🔴 Zat Padat (Batu)
+            </button>
+            <button class="sim-state-btn liquid-btn" data-state="cair">
+              🔵 Zat Cair (Air)
+            </button>
+            <button class="sim-state-btn gas-btn" data-state="gas">
+              🟣 Zat Gas (Balon)
+            </button>
+          </div>
+
+          <div class="sim-explanation-card">
+            <h4 id="sim-info-title">Keadaan Partikel Zat Padat</h4>
+            <p id="sim-info-desc">Partikel zat padat saling menempel sangat rapat, berbaris rapi, dan hanya bergetar sedikit di tempatnya. Karena inilah zat padat memiliki bentuk yang tetap dan keras.</p>
+            <div class="sim-particle-stats">
+              <div>Susunan: <span id="stat-susunan" style="color:var(--color-primary)">Sangat Rapat</span></div>
+              <div style="margin-left: 10px;">Gerak: <span id="stat-gerak" style="color:var(--color-primary)">Bergetar saja</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PAGE: GAME -->
+    <section id="game" class="page">
+      <div class="title-section">
+        <h1>Bantu Piko Mengelompokkan Benda!</h1>
+        <p>Benda-benda di sekitar Piko tercampur aduk. Tarik benda (drag) dan masukkan ke dalam wadah wujud zat yang benar (drop)!</p>
+      </div>
+
+      <!-- Game HUD (Timer + Score) -->
+      <div class="game-hud">
+        <div class="hud-item">
+          <span>Skor:</span>
+          <span class="hud-score" id="game-score">0 / 8</span>
+        </div>
+        <div class="hud-item">
+          <span>Ayo Bantuan Piko!</span>
+        </div>
+        <button class="btn-playful btn-accent" id="btn-reset-game" style="font-size: 0.9rem; padding: 8px 16px;">🔄 Ulangi Game</button>
+      </div>
+
+      <!-- Game Play Area -->
+      <div class="game-play-area" id="game-play-area">
+        <!-- Drag Items Pool -->
+        <div class="drag-pool" id="drag-items-pool">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Drop targets -->
+        <div class="drop-zones">
+          <!-- Padat Zone -->
+          <div class="drop-zone solid-zone" data-accept="padat">
+            <div class="drop-zone-header">🪨 PADAT</div>
+            <div class="drop-items-container" id="container-padat"></div>
+          </div>
+
+          <!-- Cair Zone -->
+          <div class="drop-zone liquid-zone" data-accept="cair">
+            <div class="drop-zone-header">🥛 CAIR</div>
+            <div class="drop-items-container" id="container-cair"></div>
+          </div>
+
+          <!-- Gas Zone -->
+          <div class="drop-zone gas-zone" data-accept="gas">
+            <div class="drop-zone-header">🎈 GAS</div>
+            <div class="drop-items-container" id="container-gas"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Screen overlay (hidden by default) -->
+      <div class="game-over-overlay" id="game-finished-screen">
+        <div class="stars-reward">⭐⭐⭐</div>
+        <h3>Luar Biasa! Kamu Hebat!</h3>
+        <p>Kamu berhasil mengelompokkan semua benda dengan benar. Piko sekarang sangat senang karena barangnya sudah rapi!</p>
+        <div style="display: flex; gap: 15px;">
+          <button class="btn-playful btn-accent" id="btn-replay-game">🎮 Main Lagi</button>
+          <button class="btn-playful nav-trigger-btn" data-target="kuis">⭐ Kerjakan Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PAGE: KUIS -->
+    <section id="kuis" class="page">
+      <div class="title-section">
+        <h1>Kuis Pintar IPA</h1>
+        <p>Uji pemahamanmu tentang wujud zat dan perubahannya bersama Piko. Jawablah kuis asyik berikut ini!</p>
+      </div>
+
+      <div class="quiz-container">
+        <!-- Progress bar -->
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress"></div>
+        </div>
+
+        <!-- Question card -->
+        <div class="quiz-card" id="quiz-question-card">
+          <div class="quiz-question-num" id="quiz-question-number">Pertanyaan 1 dari 5</div>
+          <div class="quiz-question-text" id="quiz-question-text">Apakah wujud zat dari es batu sebelum mencair?</div>
+          
+          <div class="quiz-options" id="quiz-options-container">
+            <!-- Buttons generated dynamically -->
+          </div>
+        </div>
+
+        <!-- Results screen -->
+        <div class="quiz-results-card" id="quiz-results-screen">
+          <div class="quiz-score-badge">
+            <span class="quiz-score-val" id="quiz-final-score">100</span>
+            <span class="quiz-score-lbl">Skor</span>
+          </div>
+          <h2 id="quiz-evaluation-title">Hebat Sekali!</h2>
+          <p id="quiz-evaluation-desc" style="margin-bottom: 25px;">Kamu menjawab 5 dari 5 pertanyaan dengan benar.</p>
+          
+          <div style="display: flex; gap: 15px;">
+            <button class="btn-playful btn-accent" id="btn-restart-quiz">🔄 Ulangi Kuis</button>
+            <button class="btn-playful nav-trigger-btn" data-target="home">🏠 Kembali ke Beranda</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PAGE: PETUNJUK GURU -->
+    <section id="petunjuk" class="page">
+      <div class="title-section">
+        <h1>Panduan Untuk Guru (Offline Mode)</h1>
+        <p>Aplikasi ini dirancang sebagai media ajar interaktif mandiri yang dapat digunakan secara offline di kelas 3 SD.</p>
+      </div>
+
+      <div class="petunjuk-content">
+        <div class="petunjuk-item">
+          <div class="petunjuk-num">1</div>
+          <div class="petunjuk-text">
+            <h3>Pembelajaran Berdiferensiasi & Berpusat pada Siswa</h3>
+            <p>Guru dapat menginstruksikan siswa secara mandiri/berpasangan di laptop untuk mengeksplorasi bagian <strong>Materi</strong> dan <strong>Simulator Partikel</strong>. Berikan siswa kesempatan untuk menggeser slider suhu dan berdiskusi mengapa partikel di dalam balon (gas) bergerak lebih bebas dibandingkan partikel batu (padat).</p>
+          </div>
+        </div>
+
+        <div class="petunjuk-item">
+          <div class="petunjuk-num">2</div>
+          <div class="petunjuk-text">
+            <h3>Penggunaan Game Sebagai Pengantar atau Penguatan</h3>
+            <p>Gunakan menu <strong>Game Partikel</strong> (mengelompokkan benda) di awal pelajaran untuk menguji pengetahuan prasyarat siswa secara menyenangkan (apersepsi), atau di akhir pembelajaran untuk menguatkan pemahaman konsep.</p>
+          </div>
+        </div>
+
+        <div class="petunjuk-item">
+          <div class="petunjuk-num">3</div>
+          <div class="petunjuk-text">
+            <h3>Evaluasi Kuis yang Berkelanjutan</h3>
+            <p>Fitur <strong>Kuis Asyik</strong> memberikan umpan balik langsung. Siswa dapat berlatih hingga mendapatkan skor 100. Guru dapat meminta siswa menuliskan skor akhir mereka pada buku catatan mereka sebagai penilaian formatif harian.</p>
+          </div>
+        </div>
+
+        <div class="petunjuk-item special-tip">
+          <div class="petunjuk-num">💡</div>
+          <div class="petunjuk-text">
+            <h3>Tips Penggunaan Offline (Tanpa Internet)</h3>
+            <p>Untuk menyebarkan aplikasi ini, guru cukup menyalin 1 folder utuh (berisi <code>index.html</code>, <code>style.css</code>, dan <code>app.js</code>) ke USB Flashdisk, lalu membagikannya ke laptop siswa atau laptop guru di kelas. Cukup klik ganda file <code>index.html</code>, media ajar siap berjalan 100% tanpa internet!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER SECTION
+       ========================================================================== */ -->
+  <footer>
+    <p>&copy; 2026 Petualangan Sains Bersama Piko - Media Ajar Interaktif Kelas 3 SD</p>
+    <div class="footer-links">
+      Dukung Developer: 
+      <a href="https://saweria.co/tomblock" target="_blank">☕ Saweria</a> | 
+      <a href="https://lynk.id/tomblock" target="_blank">🔗 Lynk.id</a> | 
+      <a href="https://instagram.com/tombl0ck" target="_blank">📸 IG: @tombl0ck</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
